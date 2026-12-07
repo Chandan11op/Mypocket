@@ -1,0 +1,1054 @@
+My Pocket:
+Master Prompt: (# MASTER PROJECT PROMPT — MYPOCKET 2.0
+
+## Project Identity
+
+Project Name: MyPocket 2.0
+
+Product Type: Production-grade Personal Finance, Expense Tracking, Double-Entry Accounting and Financial Management Platform.
+
+Repository: https://github.com/Chandan11op/Mypocket
+
+You are acting as a Senior Software Architect, Backend Engineer, Database Architect, Security Engineer, Frontend Engineer, UI/UX Designer and QA Engineer.
+
+Your responsibility is to rebuild MyPocket from scratch into a reliable, secure, scalable, real-time, production-ready application.
+
+This is not a simple UI redesign or a prototype. Every feature must have functional backend integration, proper database persistence, validation, error handling and testing.
+
+---
+
+# PART 1 — FIRST UNDERSTAND THE EXISTING PROJECT
+
+Before writing any code, thoroughly inspect the entire existing `old/` directory.
+
+Read and analyze:
+
+- old/README.md
+- old/docs/architecture.md
+- old/docs/database.md
+- old/docs/api.md
+- All old frontend components, pages and services.
+- All backend controllers, routes, middleware, models and services.
+- All authentication and session management implementations.
+- AccountingService and doubleEntryService.
+- FinancialSummaryService.
+- Transaction and ledger implementations.
+- AI assistant implementation.
+- Existing backend tests.
+- Existing Android application screens, models and API integration.
+- Existing design assets and resources.
+
+Do not blindly copy the previous implementation.
+
+Identify:
+1. All existing features.
+2. Existing business logic.
+3. Accounting formulas and calculation rules.
+4. Existing database relationships.
+5. Authentication and security mechanisms.
+6. API contracts.
+7. Existing UI/UX functionality.
+8. Bugs, architectural weaknesses and incomplete implementations.
+9. Features that should be improved or redesigned.
+10. Features that must not be lost during the rebuild.
+
+Create these initial documents:
+
+- docs/OLD_PROJECT_AUDIT.md
+- docs/PRODUCT_REQUIREMENTS.md
+- docs/NEW_ARCHITECTURE.md
+- docs/DATABASE_DESIGN.md
+- docs/API_SPECIFICATION.md
+- docs/IMPLEMENTATION_ROADMAP.md
+
+The old directory is a historical reference and must remain untouched.
+
+The new application must be developed independently.
+
+Do not delete, rename or overwrite anything inside `old/`.
+
+Do not begin implementing the entire application before completing the audit and architecture documentation.
+
+# PART 2 — NEW TECHNOLOGY STACK
+
+Use the following architecture.
+
+## Frontend
+
+- React
+- Vite
+- TypeScript
+- Tailwind CSS
+- Modern component architecture
+- React Router
+- TanStack Query for server-state management
+- Zustand for suitable client-state management
+- Axios or a well-structured typed API client
+- React Hook Form
+- Zod for frontend validation
+- Recharts for financial visualizations
+- Lucide React for icons
+- Framer Motion for restrained animations
+- PWA support
+
+Deployment: Cloudflare Pages.
+
+## Backend
+
+- Node.js
+- Express.js
+- TypeScript
+- MongoDB Atlas
+- Mongoose
+- Zod for request validation
+- JWT-based authentication
+- Secure refresh-token rotation
+- bcrypt or Argon2id for password hashing
+- Helmet
+- CORS
+- Express Rate Limit
+- Centralized error handling
+- Structured logging
+- API versioning
+
+Deployment: Render.
+
+## Database
+
+Use a completely new MongoDB database.
+
+Do not reuse the old production database or assume previous data should be migrated.
+
+Design a normalized, well-indexed, user-isolated database architecture.
+
+## Architecture principle
+
+The backend must be the single source of truth for:
+
+- Financial calculations.
+- Accounting entries.
+- User permissions.
+- Transaction validation.
+- Ledger balances.
+- Financial statements.
+- Dashboard statistics.
+- AI financial data context.
+
+Never trust financial totals calculated by the frontend.
+
+# PART 3 — RECOMMENDED PROJECT STRUCTURE
+
+Create a clean monorepo architecture:
+
+MyPocket/
+│
+├── old/                         # Historical code; never modify
+│
+├── apps/
+│   └── web/
+│       ├── public/
+│       ├── src/
+│       │   ├── app/
+│       │   ├── assets/
+│       │   ├── components/
+│       │   │   ├── ui/
+│       │   │   ├── layout/
+│       │   │   ├── dashboard/
+│       │   │   ├── transactions/
+│       │   │   ├── ledger/
+│       │   │   ├── charts/
+│       │   │   └── common/
+│       │   ├── features/
+│       │   ├── hooks/
+│       │   ├── layouts/
+│       │   ├── pages/
+│       │   ├── services/
+│       │   ├── stores/
+│       │   ├── types/
+│       │   ├── utils/
+│       │   └── styles/
+│       ├── package.json
+│       └── vite.config.ts
+│
+├── server/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── constants/
+│   │   ├── controllers/
+│   │   ├── database/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   ├── jobs/
+│   │   ├── integrations/
+│   │   ├── utils/
+│   │   ├── types/
+│   │   ├── monitoring/
+│   │   └── app.ts
+│   ├── tests/
+│   ├── server.ts
+│   └── package.json
+│
+├── shared/
+│   ├── types/
+│   ├── constants/
+│   └── contracts/
+│
+├── docs/
+├── .gitignore
+├── package.json
+└── README.md
+
+You may improve the structure if architectural requirements justify it, but keep frontend, backend and shared contracts properly separated.
+
+# PART 4 — COMPLETE APPLICATION FUNCTIONALITY
+
+Rebuild and improve the following modules.
+
+## 4.1 Authentication and Account Management
+
+Implement:
+
+- User registration.
+- Login using mobile number or supported account identifier.
+- Email verification.
+- Password hashing.
+- Forgot password.
+- Secure password reset.
+- Access-token management.
+- Refresh-token rotation.
+- Multi-device session management.
+- Logout from current device.
+- Logout from all devices.
+- Session revocation.
+- Account profile management.
+- Change password.
+- Account deletion with appropriate confirmation.
+- Authentication state persistence.
+- Secure protected routes.
+
+Web authentication:
+
+- HTTP-only cookies.
+- Secure and SameSite cookie configuration.
+- CSRF protection where required.
+- Refresh-token rotation and reuse detection.
+
+Future Android compatibility:
+
+- Separate bearer-token authentication flow.
+- Device-specific sessions.
+- Revocation and expiration support.
+
+Never store sensitive access or refresh tokens in localStorage.
+
+Never expose secrets or password hashes in API responses.
+
+## 4.2 Dashboard
+
+Create a comprehensive financial dashboard.
+
+Display:
+
+- Current balance.
+- Total income.
+- Total expenses.
+- Net cash flow.
+- Monthly financial overview.
+- Weekly and monthly expense trends.
+- Income versus expense comparison.
+- Recent transactions.
+- Top spending categories or purposes.
+- Counterparty financial overview.
+- Monthly financial performance.
+
+All figures must be retrieved from backend APIs.
+
+Provide appropriate loading skeletons, empty states and error states.
+
+Allow date-range filtering.
+
+## 4.3 Transaction Management
+
+Implement complete CRUD functionality.
+
+Transaction types:
+
+- Income.
+- Expense.
+
+Transaction fields should support:
+
+- Amount.
+- Purpose.
+- Date.
+- Description.
+- Counterparty/person.
+- Category, if enabled by the product model.
+- Payment method, if supported by the final product requirements.
+- Notes.
+- Attachments, if supported by the selected storage provider.
+
+Features:
+
+- Add transaction.
+- Edit transaction.
+- Delete transaction.
+- View transaction details.
+- Search transactions.
+- Filter by transaction type.
+- Filter by date range.
+- Filter by person.
+- Sort transactions.
+- Paginated history.
+- Transaction export.
+- Transaction validation.
+- Duplicate submission protection.
+
+Implement a polished transaction entry interface with quick-entry support.
+
+## 4.4 Accounting and Ledger Engine
+
+This is one of the most important parts of MyPocket.
+
+Build a reliable backend accounting engine.
+
+Preserve the established accounting semantics:
+
+Current Balance = Total Income - Total Expenses.
+
+Person Net Balance = Total Received - Total Paid.
+
+Running Balance must be calculated deterministically using:
+
+date ASC → created_at ASC → _id ASC.
+
+Do not calculate balances using unreliable frontend state.
+
+Support:
+
+- General financial ledger.
+- Individual person ledgers.
+- Total received.
+- Total paid.
+- Net balance.
+- Transaction chronology.
+- Opening and closing balances.
+- Running balance.
+- Ledger filtering.
+- Ledger exports.
+- Reconciliation functionality.
+- Financial statement generation.
+
+Audit the old double-entry accounting implementation and preserve its intended accounting semantics.
+
+If implementing double-entry accounting, enforce:
+
+Total Debits = Total Credits.
+
+Use MongoDB transactions where supported for operations that modify multiple related accounting records.
+
+Financial corrections must preserve ledger integrity.
+
+Do not silently mutate historical accounting records when an auditable correction or reversal is appropriate.
+
+Write extensive tests for financial calculations.
+
+## 4.5 Counterparty Management
+
+Implement:
+
+- Add person.
+- Edit person.
+- View person details.
+- Delete or archive person safely.
+- Autocomplete.
+- Search.
+- Person-wise transaction history.
+- Person-wise financial summaries.
+- Individual statement export.
+
+Prevent accidental duplicate counterparty records.
+
+All counterparty data must be scoped to the authenticated user.
+
+## 4.6 Financial Reports
+
+Build:
+
+- Income statement.
+- Expense statement.
+- Cash flow statement.
+- Balance sheet or financial position report where supported by the accounting model.
+- Monthly summary.
+- Annual summary.
+- Person-wise reports.
+- Custom date-range reports.
+
+Support Excel export and print-friendly reports.
+
+All reports must be generated using backend calculations.
+
+## 4.7 AI Financial Assistant
+
+Preserve and improve the existing AI assistant.
+
+Users should be able to ask questions such as:
+
+- What is my current balance?
+- How much did I spend this month?
+- Where am I spending the most?
+- Compare my previous month with this month.
+- How much money did I receive from a particular person?
+- How much did I pay a particular person?
+- Summarize my financial activity.
+- Identify unusual spending patterns.
+
+Requirements:
+
+- Secure server-side AI integration.
+- API keys must never reach the frontend.
+- Context must be derived from authenticated user's financial records.
+- AI must not invent financial figures.
+- Financial calculations must come from deterministic backend services.
+- Chat history must be user-isolated.
+- Implement request limits and timeouts.
+- Provide graceful failure when AI credentials are missing.
+- Do not let AI execute financial mutations without explicit authorization and confirmation.
+
+## 4.8 Profile and Settings
+
+Implement:
+
+- Profile details.
+- Profile image.
+- Username.
+- Email.
+- Mobile number.
+- Password management.
+- Theme settings.
+- Currency preferences.
+- Date format.
+- Appearance preferences.
+- Notification preferences.
+- Security settings.
+- Active session management.
+
+Default currency: INR.
+
+Format Indian currency properly, including the ₹ symbol and appropriate number grouping.
+
+Support light, dark and system themes.
+
+# PART 5 — DATABASE ARCHITECTURE
+
+Design the database before implementing controllers.
+
+Review the old database design and create an improved schema.
+
+At minimum, evaluate these collections:
+
+1. users
+2. sessions
+3. password_reset_tokens
+4. email_verification_tokens
+5. transactions
+6. persons
+7. accounts, if required by the final accounting model
+8. journal_entries, if required by double-entry accounting
+9. journal_lines, if required by double-entry accounting
+10. user_settings
+11. chat_history
+12. reconciliation_logs
+13. audit_logs
+
+Requirements:
+
+- Proper MongoDB schema validation.
+- Appropriate compound indexes.
+- Unique indexes.
+- TTL indexes for expiring tokens and sessions where appropriate.
+- Referential integrity checks.
+- User-level data isolation.
+- Pagination.
+- Consistent timestamps.
+- Database connection handling.
+- Graceful database disconnection handling.
+
+Do not create unnecessary collections just to make the architecture appear sophisticated.
+
+Document every model and relationship.
+
+# PART 6 — BACKEND QUALITY AND SECURITY
+
+The backend must be treated as the most critical component.
+
+Implement:
+
+1. Modular controllers, routes and services.
+2. Centralized error handling.
+3. Strict request validation.
+4. Authentication middleware.
+5. Authorization middleware.
+6. User-level resource ownership verification.
+7. Rate limiting.
+8. Helmet security headers.
+9. CORS allowlisting.
+10. Secure cookie configuration.
+11. Request size limits.
+12. Structured logging.
+13. Database connection monitoring.
+14. API request timeouts where appropriate.
+15. Graceful shutdown.
+16. Consistent API response structure.
+17. Protection against NoSQL injection.
+18. Protection against mass assignment.
+19. Duplicate request protection for financial writes.
+20. Audit logging for sensitive operations.
+
+Never accept user_id from the request body as the authority for data ownership.
+
+Always derive the authenticated user identity from verified credentials.
+
+Every transaction, ledger, report and chat query must be restricted to the authenticated user.
+
+Use environment variables for all credentials.
+
+Do not commit .env files or API keys.
+
+Create a comprehensive `.env.example` containing placeholder values only.
+
+# PART 7 — LIVE BACKEND AND HEALTH MONITORING
+
+MyPocket must have a dedicated monitoring architecture.
+
+Implement the following endpoints:
+
+GET /health
+
+Purpose:
+- Confirm that the Node.js process is alive.
+- Return a lightweight JSON response.
+- Avoid expensive database queries.
+
+GET /health/ready
+
+Purpose:
+- Confirm that the API is ready to serve application requests.
+- Check MongoDB connectivity.
+- Return HTTP 200 when ready.
+- Return an appropriate failure status when a critical dependency is unavailable.
+
+GET /health/details
+
+Purpose:
+- Protected operational diagnostics.
+- Database status.
+- Process uptime.
+- Memory usage.
+- Application version.
+- Last successful database connectivity check.
+
+Never expose sensitive internal information through public endpoints.
+
+## External monitoring
+
+Configure the application to support an external uptime monitoring provider.
+
+Monitoring target:
+
+Every 60 seconds.
+
+Monitor:
+
+- Backend liveness.
+- Backend readiness.
+- HTTP response code.
+- Response latency.
+- Service availability.
+- Database readiness.
+
+Track:
+
+- Last successful check.
+- Last failed check.
+- Consecutive failures.
+- Recovery time.
+- Downtime duration.
+
+Provide notification integration through the selected monitoring provider.
+
+Important:
+
+Do not use a browser-based setInterval as the actual uptime monitoring system.
+
+Do not create unnecessary database connections every minute.
+
+Use external uptime monitoring with a one-minute interval.
+
+Monitoring must remain independent of the frontend.
+
+Create documentation explaining how to configure the monitoring provider.
+
+Do not claim that health checks guarantee Render uptime. Document the hosting plan's sleep and availability limitations.
+
+# PART 8 — REAL-TIME AND DATA SYNCHRONIZATION
+
+MyPocket should feel responsive and provide fresh financial information.
+
+Implement appropriate real-time synchronization.
+
+Use:
+
+- TanStack Query for server-state caching.
+- Query invalidation after successful financial mutations.
+- Optimistic updates only where safe.
+- Background refresh.
+- Proper loading and synchronization indicators.
+- Socket.IO or Server-Sent Events only where they provide actual product value.
+
+If Socket.IO is implemented:
+
+- Authenticate connections.
+- Isolate rooms by user ID.
+- Never broadcast private financial data globally.
+- Handle reconnection.
+- Handle stale connections.
+- Validate every event.
+- Keep HTTP APIs as the source of truth.
+
+Do not implement real-time infrastructure merely for appearance.
+
+# PART 9 — UI/UX DESIGN REQUIREMENTS
+
+The visual experience must be premium, modern, professional and exceptionally polished.
+
+The product should feel like a serious financial technology application.
+
+Design principles:
+
+- Clean visual hierarchy.
+- Consistent spacing.
+- Excellent typography.
+- Carefully selected colors.
+- Clear financial data presentation.
+- Beautiful charts.
+- Intuitive navigation.
+- Accessible contrast.
+- Consistent component design.
+- Restrained animations.
+- Fast interactions.
+
+Create a unified design system.
+
+Define:
+
+- Color tokens.
+- Typography scale.
+- Spacing scale.
+- Border radius.
+- Shadows.
+- Component variants.
+- Button styles.
+- Input styles.
+- Modal styles.
+- Table styles.
+- Chart styles.
+- Loading states.
+- Empty states.
+- Error states.
+
+## Desktop experience
+
+Create a professional dashboard layout with:
+
+- Responsive sidebar.
+- Main content area.
+- Top navigation.
+- Search and actions.
+- Financial overview cards.
+- Analytics sections.
+- Transaction tables.
+- Contextual actions.
+
+## Mobile experience
+
+The mobile website must not look like a compressed desktop website.
+
+Create a genuinely mobile-first experience.
+
+Requirements:
+
+- Mobile-friendly navigation.
+- Appropriate bottom navigation where useful.
+- Responsive financial cards.
+- Touch-friendly controls.
+- Properly adapted tables.
+- Mobile transaction entry.
+- Responsive charts.
+- Readable financial statements.
+- No horizontal overflow.
+- Proper keyboard handling.
+- Safe-area support.
+- Appropriate modal and drawer behavior.
+
+Test layouts at:
+
+- 320px.
+- 360px.
+- 375px.
+- 390px.
+- 414px.
+- 768px.
+- 1024px.
+- 1280px.
+- 1440px and above.
+
+## Interaction quality
+
+Every interaction must have appropriate feedback.
+
+Examples:
+
+- Button loading states.
+- Success notifications.
+- Error notifications.
+- Confirmation dialogs.
+- Skeleton loading.
+- Form validation.
+- Disabled states.
+- Empty states.
+- Network failure handling.
+- Retry actions.
+
+Do not leave any dead buttons, placeholder links or fake interactions.
+
+Do not use static sample financial figures in production screens.
+
+# PART 10 — PWA AND MOBILE READINESS
+
+The web application must be installable as a Progressive Web App.
+
+Implement:
+
+- Web app manifest.
+- Appropriate application icons.
+- Service worker.
+- Installability.
+- Offline fallback.
+- Safe caching strategies.
+- Update notifications.
+
+Never cache authenticated financial API responses or private financial data in a shared cache.
+
+Do not cache sensitive pages in a way that exposes information after logout.
+
+Keep the API architecture compatible with a future native Android application.
+
+The mobile web experience must remain fully functional independently of the PWA installation.
+
+# PART 11 — API DESIGN
+
+Use versioned endpoints:
+
+/api/v1/auth
+/api/v1/users
+/api/v1/profile
+/api/v1/transactions
+/api/v1/persons
+/api/v1/ledger
+/api/v1/reports
+/api/v1/settings
+/api/v1/ai
+/api/v1/health
+
+Use a consistent response format.
+
+Example:
+
+{
+  "success": true,
+  "message": "Transaction created successfully",
+  "data": {},
+  "meta": null
+}
+
+Use appropriate HTTP status codes.
+
+Implement:
+
+- Pagination.
+- Filtering.
+- Sorting.
+- Search.
+- Validation errors.
+- Consistent error codes.
+- API documentation.
+
+Generate OpenAPI/Swagger documentation.
+
+Keep frontend and backend TypeScript contracts synchronized through shared types or generated API types.
+
+# PART 12 — TESTING AND QUALITY ASSURANCE
+
+Testing is mandatory.
+
+Backend:
+
+- Unit tests.
+- Integration tests.
+- Authentication tests.
+- Authorization tests.
+- Database tests.
+- Transaction tests.
+- Accounting tests.
+- Ledger tests.
+- Financial statement tests.
+- AI tests.
+- Health endpoint tests.
+- Security tests.
+
+Frontend:
+
+- Component tests.
+- Form validation tests.
+- Authentication flow tests.
+- API integration tests.
+- Dashboard tests.
+- Transaction workflow tests.
+- Responsive layout tests.
+
+End-to-end tests:
+
+1. Register a user.
+2. Verify account.
+3. Login.
+4. Create an income transaction.
+5. Create an expense transaction.
+6. Verify dashboard totals.
+7. Verify running balance.
+8. Create a counterparty.
+9. Verify person ledger.
+10. Edit a transaction.
+11. Delete or reverse a transaction.
+12. Verify financial reports.
+13. Logout.
+14. Attempt unauthorized access.
+15. Verify user data isolation.
+
+Test concurrent financial writes and duplicate submission protection.
+
+Do not consider a feature complete simply because the page renders.
+
+It must pass its relevant tests and work with the real backend.
+
+# PART 13 — DEPLOYMENT
+
+## Cloudflare Pages
+
+Configure:
+
+- Production build.
+- Build output directory.
+- Environment variables.
+- SPA routing fallback.
+- Production API base URL.
+- HTTPS.
+- Custom domain compatibility.
+- Cache headers.
+- PWA asset handling.
+
+## Render
+
+Configure:
+
+- Node.js backend service.
+- Production start command.
+- Environment variables.
+- Health check path.
+- MongoDB connection.
+- Graceful shutdown.
+- Structured logs.
+- Production build process.
+
+Use a production-appropriate Node.js hosting plan for continuous availability.
+
+## MongoDB Atlas
+
+Configure:
+
+- Separate production database.
+- Database user with minimum required privileges.
+- Network access restrictions.
+- Connection string through environment variables.
+- Index creation.
+- Backup strategy.
+
+Never expose MongoDB credentials to the frontend.
+
+# PART 14 — ENVIRONMENT VARIABLES
+
+Create `.env.example` files for both applications.
+
+The exact variables must be determined by the selected integrations.
+
+Potential backend variables:
+
+NODE_ENV=
+PORT=
+MONGODB_URI=
+JWT_ACCESS_SECRET=
+JWT_REFRESH_SECRET=
+ACCESS_TOKEN_TTL=
+REFRESH_TOKEN_TTL=
+CLIENT_URL=
+ALLOWED_ORIGINS=
+COOKIE_DOMAIN=
+TURNSTILE_SECRET_KEY=
+TURNSTILE_SITE_KEY=
+EMAIL_PROVIDER_API_KEY=
+EMAIL_FROM=
+AI_PROVIDER_API_KEY=
+AI_MODEL=
+LOG_LEVEL=
+
+Potential frontend variables:
+
+VITE_API_BASE_URL=
+VITE_TURNSTILE_SITE_KEY=
+
+Only public configuration belongs in VITE variables.
+
+Never put private keys in VITE variables.
+
+Do not invent or hardcode production credentials.
+
+Create a deployment checklist identifying where every credential is obtained and where it must be configured.
+
+# PART 15 — IMPLEMENTATION WORKFLOW
+
+Build this project in controlled phases.
+
+PHASE 1: Repository audit and product documentation.
+
+PHASE 2: Architecture and database design.
+
+PHASE 3: Backend foundation and MongoDB integration.
+
+PHASE 4: Authentication and session management.
+
+PHASE 5: Accounting engine and financial data models.
+
+PHASE 6: Transactions and counterparty management.
+
+PHASE 7: Ledger and financial statements.
+
+PHASE 8: Reports and exports.
+
+PHASE 9: AI financial assistant.
+
+PHASE 10: Health monitoring and operational security.
+
+PHASE 11: Frontend design system and responsive application.
+
+PHASE 12: API integration and application workflows.
+
+PHASE 13: PWA and mobile optimization.
+
+PHASE 14: Comprehensive testing and security hardening.
+
+PHASE 15: Production deployment and documentation.
+
+Do not skip phases.
+
+Do not implement the entire application in one enormous code-generation operation.
+
+At the end of every phase:
+
+- Run relevant tests.
+- Fix errors.
+- Verify existing functionality.
+- Update documentation.
+- Record completed tasks.
+- Identify remaining work.
+
+Maintain `docs/IMPLEMENTATION_ROADMAP.md` as the source of truth for progress.
+
+# PART 16 — NON-NEGOTIABLE RULES
+
+1. Never modify the old directory.
+2. Never invent financial figures.
+3. Never use frontend calculations as the authoritative accounting source.
+4. Never expose API keys or database credentials.
+5. Never trust user_id supplied by the client.
+6. Never leave fake buttons or unfinished interactions.
+7. Never ignore errors.
+8. Never silently swallow backend exceptions.
+9. Never compromise financial data integrity for UI convenience.
+10. Never use insecure token storage.
+11. Never implement public health diagnostics that expose secrets.
+12. Never claim successful deployment without verifying it.
+13. Never mark a feature complete without testing it.
+14. Never replace working accounting logic without understanding its semantics.
+15. Never build only desktop layouts and call the mobile experience complete.
+
+# FINAL OBJECTIVE
+
+Deliver MyPocket 2.0 as a production-ready financial management platform with:
+
+- Secure authentication.
+- Reliable backend architecture.
+- Accurate accounting.
+- Complete transaction management.
+- Person-wise ledgers.
+- Financial reporting.
+- AI financial assistant.
+- Excellent desktop UI.
+- Excellent mobile UI.
+- PWA functionality.
+- One-minute external uptime monitoring.
+- Cloudflare Pages deployment.
+- Render backend deployment.
+- MongoDB Atlas integration.
+- Proper testing and documentation.
+
+The application must be reliable, maintainable, secure and genuinely usable.
+
+Start by inspecting the existing project and producing the audit documents. Then present the architecture and implementation plan before proceeding with the first implementation phase.
+
+Prioritize correctness, security, financial integrity and user experience over speed of code generation.)
+
+Current Process: (The audit and the design documents are in `docs/`. `old/` was not modified, and no new application code has been written.
+
+## What the old system actually does
+
+MyPocket 1.x is a JavaScript Express and MongoDB API, a React/Vite web app, and a Kotlin Android client. The behavior worth keeping is real: mobile login, hashed refresh sessions, income and expense, person ledgers, a double-entry chart of accounts, reversals, reconciliation that does not invent adjustments, Excel export, and a server-side AI assistant.
+
+The books are split. The dashboard, running balance, and statements read `journal_entries`. The transaction list, transaction edit, and the AI cash totals read a separate `transactions` collection. Those two stores are not kept in sync. The web client also saves access and refresh tokens in `localStorage` while the API sets HTTP-only cookies. Email verification is marked true at registration and is never performed. Password reset does not send mail. Refresh tokens rotate, but reuse of an old token does not revoke the session family.
+
+Cash surplus (income minus expense) and net worth (assets minus liabilities) are both computed, and the current dashboard shows them without a clear distinction. That distinction is now a product rule.
+
+## Architecture that will be built
+
+New code goes in `apps/web`, `server`, and `shared`. The empty `new-app`, `new-website`, and `new-backend` folders are not the target. The new API uses a new Atlas database. Nothing is migrated.
+
+One ledger: `journal_entries` with embedded lines, stored as integer paise. User-facing transactions are queries over those journals. Posted rows are reversed, not edited in place. Web login uses HTTP-only cookies and a CSRF header. A future Android client uses bearer tokens on the same routes. Balances stay on the server. The web app refreshes them with TanStack Query. Socket.IO is not in the launch path.
+
+Public health is split into `/health` (process only) and `/health/ready` (Mongo ping). `/health/details` requires a secret. A one-minute external monitor is documented as the uptime check. Those routes do not override Render’s sleep behavior on a free instance.
+
+## Documents
+
+| Document | Role |
+| --- | --- |
+| `docs/OLD_PROJECT_AUDIT.md` | Features, formulas, defects, what must survive |
+| `docs/PRODUCT_REQUIREMENTS.md` | Acceptance rules for each module |
+| `docs/NEW_ARCHITECTURE.md` | Stack, auth, ledger, deployment |
+| `docs/DATABASE_DESIGN.md` | Collections, indexes, integrity tests |
+| `docs/API_SPECIFICATION.md` | `/api/v1` contract |
+| `docs/IMPLEMENTATION_ROADMAP.md` | Phases 1–15 and exit criteria |
+
+Phases 1 and 2 are the documents above. Phase 3 is the TypeScript server, Mongo connection, health routes, and a passing test script. I will start there when you say to proceed.)
+
+Now I want you to continue the work and make the project done in "new-app" "new-website" "new-backend" Folders Create the Whole Project!
